@@ -1,9 +1,9 @@
 {
   "pluginId": "neodex.music",
   "repo": "NDesumeur/neodex-plugin-music",
-  "version": "2.6.0",
-  "sha256": "1cb70bb2e594b4ba4fd337f20827cce510732ae7cfd608f8e467acfa499759d6",
-  "approvedAt": "2026-11-25T17:16:44.488Z",
+  "version": "2.7.0",
+  "sha256": "464c199f26c06519faefff18a77fda17675f63ce0d86d978c7368f511d672ebd",
+  "approvedAt": "2026-12-05T22:53:34.151Z",
   "neobase": ">=4.1.0",
-  "signature": "GHuU0GpgUXmSAcd90hTg18nz6nal5KMMk4u7uBpCO1hz7rMHIV4KndQ0cVpWGQTpuBWnZHR4fqgVEp/pGxKsCA=="
+  "signature": "eyH6F3XGtaC2NfxoaTGD7pEqD7jR4i117JFityrA9cevvX32+Lw5VVpOx2N4E3i+pD+HkJ17imw/R6BLmZDABQ=="
 }
