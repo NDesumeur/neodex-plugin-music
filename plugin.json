@@ -1,9 +1,9 @@
 {
   "id": "neodex.music",
   "name": "NeoMusic",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "author": "NDesumeur",
-  "description": "Lecteur de musique : playlists en streaming ou téléchargées, ajout depuis YouTube, SoundCloud, Deezer ou un fichier CSV, favoris, radar des sorties et découvertes chaque semaine. Égaliseur 10 bandes, limiteur, ReplayGain, mode sommeil, réveil, petit lecteur flottant et raccourcis globaux. Statistiques détaillées, 33 succès (aussi dans la page Trophées de NeoDex), niveaux qui débloquent thèmes, visualiseur et platine vinyle.",
+  "description": "Lecteur de musique : playlists en streaming ou téléchargées, ajout depuis YouTube, SoundCloud, Deezer ou un fichier CSV, favoris, radar des sorties et découvertes chaque semaine. Égaliseur 10 bandes, limiteur, ReplayGain, mode sommeil, réveil, petit lecteur flottant et raccourcis globaux. Statistiques détaillées, 58 succès (aussi dans la page Trophées de NeoDex), niveaux qui débloquent thèmes, visualiseur et platine vinyle.",
   "icon": "icon.png",
   "entry": "index.js",
   "view": "music",
@@ -217,6 +217,131 @@
       "nom": "Grand prince",
       "texte": "Reviens après 30 jours d'absence, ou écoute 30 jours d'affilée.",
       "cache": true
+    },
+    {
+      "id": "plays_10",
+      "nom": "Mise en route",
+      "texte": "Écoute 10 morceaux au total."
+    },
+    {
+      "id": "plays_50",
+      "nom": "Bonne oreille",
+      "texte": "Écoute 50 morceaux au total."
+    },
+    {
+      "id": "plays_250",
+      "nom": "Mélomane",
+      "texte": "Écoute 250 morceaux au total."
+    },
+    {
+      "id": "plays_500",
+      "nom": "Habitué des ondes",
+      "texte": "Écoute 500 morceaux au total."
+    },
+    {
+      "id": "plays_2500",
+      "nom": "Discothèque vivante",
+      "texte": "Atteins 2500 lectures au total."
+    },
+    {
+      "id": "plays_5000",
+      "nom": "Infatigable",
+      "texte": "Atteins 5000 lectures au total."
+    },
+    {
+      "id": "plays_10000",
+      "nom": "Dix mille",
+      "texte": "Atteins 10 000 lectures au total."
+    },
+    {
+      "id": "listen_1",
+      "nom": "Première heure",
+      "texte": "Cumule 1 h de temps d'écoute réel."
+    },
+    {
+      "id": "listen_10",
+      "nom": "Dix heures de son",
+      "texte": "Cumule 10 h de temps d'écoute réel."
+    },
+    {
+      "id": "listen_100",
+      "nom": "Cent heures",
+      "texte": "Cumule 100 h de temps d'écoute réel."
+    },
+    {
+      "id": "listen_500",
+      "nom": "Bande-son de ma vie",
+      "texte": "Cumule 500 h de temps d'écoute réel."
+    },
+    {
+      "id": "songs_50",
+      "nom": "Curieux",
+      "texte": "Écoute 50 morceaux différents."
+    },
+    {
+      "id": "songs_100",
+      "nom": "Éclectique",
+      "texte": "Écoute 100 morceaux différents."
+    },
+    {
+      "id": "songs_1000",
+      "nom": "Encyclopédie",
+      "texte": "Écoute 1000 morceaux différents."
+    },
+    {
+      "id": "artists_10",
+      "nom": "Premières rencontres",
+      "texte": "Découvre 10 artistes différents."
+    },
+    {
+      "id": "artists_100",
+      "nom": "Grand voyageur",
+      "texte": "Découvre 100 artistes différents."
+    },
+    {
+      "id": "artists_250",
+      "nom": "Carnet d'adresses",
+      "texte": "Découvre 250 artistes différents."
+    },
+    {
+      "id": "favs_10",
+      "nom": "Petit trésor",
+      "texte": "Ajoute 10 favoris."
+    },
+    {
+      "id": "favs_100",
+      "nom": "Coffre à pépites",
+      "texte": "Ajoute 100 favoris."
+    },
+    {
+      "id": "favs_250",
+      "nom": "Musée personnel",
+      "texte": "Ajoute 250 favoris."
+    },
+    {
+      "id": "playlists_3",
+      "nom": "Bien rangé",
+      "texte": "Crée 3 playlists."
+    },
+    {
+      "id": "playlists_25",
+      "nom": "Bibliothécaire",
+      "texte": "Crée 25 playlists."
+    },
+    {
+      "id": "song_100",
+      "nom": "Disque rayé",
+      "texte": "Écoute le même morceau 100 fois."
+    },
+    {
+      "id": "streak_14",
+      "nom": "14 jours d'affilée",
+      "texte": "Écoute au moins une musique 14 jours de suite."
+    },
+    {
+      "id": "streak_365",
+      "nom": "Une année en musique",
+      "texte": "Écoute au moins une musique 365 jours de suite."
     }
   ],
   "records": [

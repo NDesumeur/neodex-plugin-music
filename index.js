@@ -562,6 +562,21 @@ export default async function (ctx) {
     ['shortcut_pro', 'Raccourcis pro', 'Utilise un raccourci clavier 10 fois.'], ['lucky', 'Chanceux', 'Retombe deux fois de suite sur le même morceau en lecture aléatoire.'],
     ['friday_13', 'Vendredi 13', 'Écoute de la musique un vendredi 13.'], ['palindrome', 'Palindrome', 'Écoute de la musique à une heure miroir (ex: 12:12, 21:21).'],
     ['grand_prince', 'Grand prince', 'Reviens après 30 jours d\'absence, ou écoute 30 jours d\'affilée.'],
+
+    // 2.7.0 : 25 succès par paliers (muPaliers), pour arriver à plus de 100 avec ceux que NeoDex ajoute lui-même
+    ['plays_10', 'Mise en route', 'Écoute 10 morceaux au total.'], ['plays_50', 'Bonne oreille', 'Écoute 50 morceaux au total.'],
+    ['plays_250', 'Mélomane', 'Écoute 250 morceaux au total.'], ['plays_500', 'Habitué des ondes', 'Écoute 500 morceaux au total.'],
+    ['plays_2500', 'Discothèque vivante', 'Atteins 2500 lectures au total.'], ['plays_5000', 'Infatigable', 'Atteins 5000 lectures au total.'],
+    ['plays_10000', 'Dix mille', 'Atteins 10 000 lectures au total.'], ['listen_1', 'Première heure', 'Cumule 1 h de temps d\'écoute réel.'],
+    ['listen_10', 'Dix heures de son', 'Cumule 10 h de temps d\'écoute réel.'], ['listen_100', 'Cent heures', 'Cumule 100 h de temps d\'écoute réel.'],
+    ['listen_500', 'Bande-son de ma vie', 'Cumule 500 h de temps d\'écoute réel.'], ['songs_50', 'Curieux', 'Écoute 50 morceaux différents.'],
+    ['songs_100', 'Éclectique', 'Écoute 100 morceaux différents.'], ['songs_1000', 'Encyclopédie', 'Écoute 1000 morceaux différents.'],
+    ['artists_10', 'Premières rencontres', 'Découvre 10 artistes différents.'], ['artists_100', 'Grand voyageur', 'Découvre 100 artistes différents.'],
+    ['artists_250', 'Carnet d\'adresses', 'Découvre 250 artistes différents.'], ['favs_10', 'Petit trésor', 'Ajoute 10 favoris.'],
+    ['favs_100', 'Coffre à pépites', 'Ajoute 100 favoris.'], ['favs_250', 'Musée personnel', 'Ajoute 250 favoris.'],
+    ['playlists_3', 'Bien rangé', 'Crée 3 playlists.'], ['playlists_25', 'Bibliothécaire', 'Crée 25 playlists.'],
+    ['song_100', 'Disque rayé', 'Écoute le même morceau 100 fois.'], ['streak_14', '14 jours d\'affilée', 'Écoute au moins une musique 14 jours de suite.'],
+    ['streak_365', 'Une année en musique', 'Écoute au moins une musique 365 jours de suite.'],
   ];
   const MU_ROW = 58, MU_TILE_W = 152, MU_TILE_H = 196, MU_GAP = 10;
 
@@ -2538,18 +2553,23 @@ export default async function (ctx) {
       pr.last_active_date = today;
     }
     const s = +pr.streak_count || 0;
-    if (s >= 3) muUnlock('streak_3'); if (s >= 7) muUnlock('streak_7'); if (s >= 30) { muUnlock('streak_30'); muUnlock('grand_prince'); } if (s >= 100) muUnlock('streak_100');
+    if (s >= 3) muUnlock('streak_3'); if (s >= 7) muUnlock('streak_7'); if (s >= 30) { muUnlock('streak_30'); muUnlock('grand_prince'); } if (s >= 100) muUnlock('streak_100'); if (s >= 14) muUnlock('streak_14'); if (s >= 365) muUnlock('streak_365');
     if (wd >= 5) { if (pr.weekend_month !== m) { pr.weekend_month = m; pr.weekend_days = []; } if (!pr.weekend_days.includes(d)) pr.weekend_days.push(d); if (muMonthDone(now.getFullYear(), m, [5, 6], pr.weekend_days, d)) muUnlock('weekend_warrior'); }
     if (wd === 6) { if (pr.sunday_month !== m) { pr.sunday_month = m; pr.sunday_days = []; } if (!pr.sunday_days.includes(d)) pr.sunday_days.push(d); if (muMonthDone(now.getFullYear(), m, [6], pr.sunday_days, d)) muUnlock('sunday_ritual'); }
     if (t.date_added && Date.now() / 1000 - t.date_added < 86400) muUnlock('fresh_out');
-    if ((+st.songs[title] || 0) >= 50) muUnlock('loyal_fan');
+    if ((+st.songs[title] || 0) >= 50) muUnlock('loyal_fan'); if ((+st.songs[title] || 0) >= 100) muUnlock('song_100');
     if (pr.obsession_date !== today) { pr.obsession_date = today; pr.obsession_counts = {}; }
     pr.obsession_counts[title] = (+pr.obsession_counts[title] || 0) + 1; if (pr.obsession_counts[title] >= 10) muUnlock('obsession');
-    muSave(); muTrophyRecords();
+    muPaliers(); muSave(); muTrophyRecords();
   }
-  function muFavAchievements() { const n = muPl('Favoris').tracks.length; if (n >= 1) muUnlock('first_favorite'); if (n >= 50) muUnlock('fifty_favorites'); }
+  function muFavAchievements() { const n = muPl('Favoris').tracks.length; if (n >= 1) muUnlock('first_favorite'); if (n >= 50) muUnlock('fifty_favorites'); muPaliers(); }
+  // 2.7.0 : les succès par paliers ; revus à chaque lecture, favori et playlist, et au démarrage (ce qui était déjà atteint avant la mise à jour)
+  const MU_PALIERS = [['plays', () => +mu.stats.plays || 0, [10, 50, 250, 500, 2500, 5000, 10000]], ['listen', () => (+mu.stats.seconds || 0) / 3600, [1, 10, 100, 500]],
+    ['songs', () => mu.achievements.progress.unique_songs?.length || 0, [50, 100, 1000]], ['artists', () => mu.achievements.progress.unique_artists?.length || 0, [10, 100, 250]],
+    ['favs', () => muPl('Favoris')?.tracks.length || 0, [10, 100, 250]], ['playlists', () => +mu.achievements.progress.playlists_created || 0, [3, 25]]];
+  function muPaliers() { for (const [k, v, seuils] of MU_PALIERS) { const n = v(); for (const x of seuils) if (n >= x) muUnlock(k + '_' + x); } }
   function muSizeAchievement(p) { if (p.tracks.length >= 100) muUnlock('mega_playlist'); }
-  function muPlaylistCreated() { const pr = mu.achievements.progress; pr.playlists_created = (+pr.playlists_created || 0) + 1; if (pr.playlists_created >= 1) muUnlock('architect'); if (pr.playlists_created >= 10) muUnlock('dj_in_training'); muSave(); }
+  function muPlaylistCreated() { const pr = mu.achievements.progress; pr.playlists_created = (+pr.playlists_created || 0) + 1; if (pr.playlists_created >= 1) muUnlock('architect'); if (pr.playlists_created >= 10) muUnlock('dj_in_training'); muPaliers(); muSave(); }
   function muShuffleAchievement(id) { const pr = mu.achievements.progress; if (id && pr.last_shuffle_identity === id) muUnlock('lucky'); pr.last_shuffle_identity = id; muSave(); }
   function muShortcutAchievement() { const pr = mu.achievements.progress; pr.shortcut_uses = (+pr.shortcut_uses || 0) + 1; if (pr.shortcut_uses >= 10) muUnlock('shortcut_pro'); muSave(5000); }
   // la page Trophées de NeoDex (3.4.8) : les succès et trois records ; un NeoDex plus ancien n'a pas ctx.games
@@ -2564,7 +2584,7 @@ export default async function (ctx) {
     for (const id of Object.keys(mu.achievements.unlocked || {})) if (!had[id]) muTrophy(id, true);
     muTrophyRecords(true);
   }
-  function muStartupAchievements() { muTrophyCatchUp(); const f = mu.achievements.progress.first_seen_date; if (f && (Date.now() - new Date(f)) / 864e5 >= 365) muUnlock('one_year'); }
+  function muStartupAchievements() { muPaliers(); muTrophyCatchUp(); const f = mu.achievements.progress.first_seen_date; if (f && (Date.now() - new Date(f)) / 864e5 >= 365) muUnlock('one_year'); }
 
   /* ---------- Statistiques ---------- */
   function muStatCard(value, label, color) { return mh('div.muStat', {}, mh('b', {text: value, style: {color: color || T.ACCENT}}), mh('span', {text: label})); }
